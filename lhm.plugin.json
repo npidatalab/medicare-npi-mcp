@@ -1,0 +1,109 @@
+{
+  "identifier": "npidatalab-medicare-npi-mcp",
+  "name": "Medicare NPI & Provider Data MCP",
+  "version": "0.1.0",
+  "description": "Hosted remote MCP server (read-only) for US public healthcare data: look up NPI providers in CMS NPPES, verify a billing provider against expectations in one call, pull 2020–2024 Medicare FFS utilization and payment stats by NPI, and search ICD-10-CM / HCPCS Level II codes.",
+  "author": "NPI Data Lab",
+  "authorUrl": "https://github.com/npidatalab",
+  "category": "healthcare",
+  "cloudEndpoint": "https://medicare-npi-mcp.mcpize.run/mcp",
+  "homepage": "https://medicare-npi-mcp-hub.pages.dev/",
+  "icon": "https://raw.githubusercontent.com/npidatalab/medicare-npi-mcp/main/logo-400.png",
+  "tags": [
+    "healthcare",
+    "medicare",
+    "npi",
+    "nppes",
+    "cms",
+    "icd-10-cm",
+    "hcpcs",
+    "public-data",
+    "remote-mcp"
+  ],
+  "tools": [
+    {
+      "name": "lookup_npi_provider",
+      "description": "Look up U.S. healthcare providers in the CMS NPPES NPI Registry. Use a 10-digit NPI for an exact record, or search by name, organization, taxonomy description, city, postal code and state. Returns normalized JSON records.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "npi": { "type": "string", "description": "10-digit National Provider Identifier" },
+          "first_name": { "type": "string" },
+          "last_name": { "type": "string" },
+          "organization_name": { "type": "string" },
+          "state": { "type": "string", "description": "Two-letter state code" },
+          "city": { "type": "string" },
+          "postal_code": { "type": "string" },
+          "taxonomy_description": { "type": "string", "description": "Specialty text, e.g. \"Internal Medicine\"" },
+          "enumeration_type": { "type": "string", "description": "individual (NPI-1) or organization (NPI-2)" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 200, "default": 10 },
+          "skip": { "type": "integer", "minimum": 0, "maximum": 1000, "default": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "verify_billing_provider",
+      "description": "Verify a billing provider's NPI against expectations before onboarding or a claim: format, Luhn check digit, existence in NPPES, active status, entity type, practice state, taxonomy or name. Returns verified true/false, a per-check table and risk_flags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "npi": { "type": "string", "description": "10-digit National Provider Identifier" },
+          "expected_state": { "type": "string", "description": "Expected practice-location state, e.g. TX" },
+          "expected_taxonomy": { "type": "string", "description": "10-character taxonomy code (e.g. 207R00000X) or taxonomy description text" },
+          "expected_name": { "type": "string" },
+          "expected_entity": { "type": "string", "description": "individual or organization" }
+        },
+        "required": ["npi"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_taxonomy_providers",
+      "description": "List NPI-registered providers by state and specialty/geography, paginated. state is required plus at least one of taxonomy_description, city or postal_code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": { "type": "string", "description": "Two-letter state code (required)" },
+          "taxonomy_description": { "type": "string", "description": "Specialty text, e.g. \"Dentist\" or \"Internal Medicine\"" },
+          "city": { "type": "string" },
+          "postal_code": { "type": "string" },
+          "enumeration_type": { "type": "string", "description": "individual (NPI-1) or organization (NPI-2)" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 200, "default": 25 },
+          "skip": { "type": "integer", "minimum": 0, "maximum": 1000, "default": 0 }
+        },
+        "required": ["state"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lookup_medicare_provider_stats",
+      "description": "Get CMS Medicare (Original Medicare fee-for-service) utilization and payment stats for an NPI from the Medicare Physician & Other Practitioners – by Provider dataset, year 2020–2024 (default 2024). Returns found=false with hints when the NPI is not in that year's file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "npi": { "type": "string", "description": "10-digit National Provider Identifier" },
+          "year": { "type": "integer", "minimum": 2020, "maximum": 2024, "default": 2024, "description": "Calendar year 2020–2024; omit for the latest (2024)" }
+        },
+        "required": ["npi"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search_icd10_or_hcpcs",
+      "description": "Search public-domain code sets: ICD-10-CM diagnosis codes and HCPCS Level II supply/procedure codes. CPT (5-digit numeric codes) and CDT (dental D-codes) are refused by design for licensing reasons.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "A code or description text, e.g. \"E11.9\", \"type 2 diabetes\", \"J1100\", \"dexamethasone\"" },
+          "system": { "type": "string", "enum": ["auto", "icd10cm", "hcpcs"], "default": "auto" },
+          "count": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 },
+          "offset": { "type": "integer", "minimum": 0, "default": 0 },
+          "include_obsolete": { "type": "boolean", "default": false }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
