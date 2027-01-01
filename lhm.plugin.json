@@ -5,7 +5,7 @@
   "description": "Hosted remote MCP server (read-only) for US public healthcare data: look up NPI providers in CMS NPPES, verify a billing provider against expectations in one call, pull 2020–2024 Medicare FFS utilization and payment stats by NPI, and search ICD-10-CM / HCPCS Level II codes.",
   "author": "NPI Data Lab",
   "authorUrl": "https://github.com/npidatalab",
-  "category": "healthcare",
+  "category": "health-wellness",
   "cloudEndpoint": "https://medicare-npi-mcp.mcpize.run/mcp",
   "homepage": "https://medicare-npi-mcp-hub.pages.dev/",
   "icon": "https://raw.githubusercontent.com/npidatalab/medicare-npi-mcp/main/logo-400.png",
@@ -27,17 +27,49 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "npi": { "type": "string", "description": "10-digit National Provider Identifier" },
-          "first_name": { "type": "string" },
-          "last_name": { "type": "string" },
-          "organization_name": { "type": "string" },
-          "state": { "type": "string", "description": "Two-letter state code" },
-          "city": { "type": "string" },
-          "postal_code": { "type": "string" },
-          "taxonomy_description": { "type": "string", "description": "Specialty text, e.g. \"Internal Medicine\"" },
-          "enumeration_type": { "type": "string", "description": "individual (NPI-1) or organization (NPI-2)" },
-          "limit": { "type": "integer", "minimum": 1, "maximum": 200, "default": 10 },
-          "skip": { "type": "integer", "minimum": 0, "maximum": 1000, "default": 0 }
+          "npi": {
+            "type": "string",
+            "description": "10-digit National Provider Identifier"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "organization_name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "description": "Two-letter state code"
+          },
+          "city": {
+            "type": "string"
+          },
+          "postal_code": {
+            "type": "string"
+          },
+          "taxonomy_description": {
+            "type": "string",
+            "description": "Specialty text, e.g. \"Internal Medicine\""
+          },
+          "enumeration_type": {
+            "type": "string",
+            "description": "individual (NPI-1) or organization (NPI-2)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 10
+          },
+          "skip": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0
+          }
         },
         "additionalProperties": false
       }
@@ -48,13 +80,29 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "npi": { "type": "string", "description": "10-digit National Provider Identifier" },
-          "expected_state": { "type": "string", "description": "Expected practice-location state, e.g. TX" },
-          "expected_taxonomy": { "type": "string", "description": "10-character taxonomy code (e.g. 207R00000X) or taxonomy description text" },
-          "expected_name": { "type": "string" },
-          "expected_entity": { "type": "string", "description": "individual or organization" }
+          "npi": {
+            "type": "string",
+            "description": "10-digit National Provider Identifier"
+          },
+          "expected_state": {
+            "type": "string",
+            "description": "Expected practice-location state, e.g. TX"
+          },
+          "expected_taxonomy": {
+            "type": "string",
+            "description": "10-character taxonomy code (e.g. 207R00000X) or taxonomy description text"
+          },
+          "expected_name": {
+            "type": "string"
+          },
+          "expected_entity": {
+            "type": "string",
+            "description": "individual or organization"
+          }
         },
-        "required": ["npi"],
+        "required": [
+          "npi"
+        ],
         "additionalProperties": false
       }
     },
@@ -64,15 +112,40 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "state": { "type": "string", "description": "Two-letter state code (required)" },
-          "taxonomy_description": { "type": "string", "description": "Specialty text, e.g. \"Dentist\" or \"Internal Medicine\"" },
-          "city": { "type": "string" },
-          "postal_code": { "type": "string" },
-          "enumeration_type": { "type": "string", "description": "individual (NPI-1) or organization (NPI-2)" },
-          "limit": { "type": "integer", "minimum": 1, "maximum": 200, "default": 25 },
-          "skip": { "type": "integer", "minimum": 0, "maximum": 1000, "default": 0 }
+          "state": {
+            "type": "string",
+            "description": "Two-letter state code (required)"
+          },
+          "taxonomy_description": {
+            "type": "string",
+            "description": "Specialty text, e.g. \"Dentist\" or \"Internal Medicine\""
+          },
+          "city": {
+            "type": "string"
+          },
+          "postal_code": {
+            "type": "string"
+          },
+          "enumeration_type": {
+            "type": "string",
+            "description": "individual (NPI-1) or organization (NPI-2)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 25
+          },
+          "skip": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 0
+          }
         },
-        "required": ["state"],
+        "required": [
+          "state"
+        ],
         "additionalProperties": false
       }
     },
@@ -82,10 +155,21 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "npi": { "type": "string", "description": "10-digit National Provider Identifier" },
-          "year": { "type": "integer", "minimum": 2020, "maximum": 2024, "default": 2024, "description": "Calendar year 2020–2024; omit for the latest (2024)" }
+          "npi": {
+            "type": "string",
+            "description": "10-digit National Provider Identifier"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 2020,
+            "maximum": 2024,
+            "default": 2024,
+            "description": "Calendar year 2020–2024; omit for the latest (2024)"
+          }
         },
-        "required": ["npi"],
+        "required": [
+          "npi"
+        ],
         "additionalProperties": false
       }
     },
@@ -95,13 +179,38 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "query": { "type": "string", "description": "A code or description text, e.g. \"E11.9\", \"type 2 diabetes\", \"J1100\", \"dexamethasone\"" },
-          "system": { "type": "string", "enum": ["auto", "icd10cm", "hcpcs"], "default": "auto" },
-          "count": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 },
-          "offset": { "type": "integer", "minimum": 0, "default": 0 },
-          "include_obsolete": { "type": "boolean", "default": false }
+          "query": {
+            "type": "string",
+            "description": "A code or description text, e.g. \"E11.9\", \"type 2 diabetes\", \"J1100\", \"dexamethasone\""
+          },
+          "system": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "icd10cm",
+              "hcpcs"
+            ],
+            "default": "auto"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "include_obsolete": {
+            "type": "boolean",
+            "default": false
+          }
         },
-        "required": ["query"],
+        "required": [
+          "query"
+        ],
         "additionalProperties": false
       }
     }
