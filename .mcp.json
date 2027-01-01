@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "medicare-npi": {
+      "type": "http",
+      "url": "https://medicare-npi-mcp.mcpize.run/mcp"
+    }
+  }
+}
