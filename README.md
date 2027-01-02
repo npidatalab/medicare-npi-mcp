@@ -365,7 +365,6 @@ instead of estimating.
 | `.mcp.json` | Root MCP client config (`medicare-npi`, Streamable HTTP) for auto-discovery |
 | `lhm.plugin.json` | LobeHub marketplace plugin manifest |
 | `logo-400.png` | 400×400 RGB PNG logo (NPI Data Lab) |
-| `SUBMISSION-TEXTS.md` | Copy-ready listing texts for directory submissions (Korean working notes) |
 
 ---
 
